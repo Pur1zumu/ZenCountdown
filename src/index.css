@@ -2,10 +2,190 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  @apply bg-slate-900 text-slate-100 min-h-screen antialiased;
+  @apply min-h-screen text-slate-100 antialiased;
+  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0f172a 50%, #020617 100%);
 }
 
 #root {
   @apply min-h-screen;
+}
+
+/* ===== Zen Dark Theme for react-datepicker ===== */
+
+/* Main container */
+.zen-datepicker-popper {
+  z-index: 50 !important;
+}
+
+.zen-datepicker {
+  font-family: inherit !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(51, 65, 85, 0.5) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+  padding: 12px !important;
+}
+
+/* Header with month/year navigation */
+.zen-datepicker .react-datepicker__header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.4) !important;
+  padding-bottom: 12px !important;
+}
+
+.zen-datepicker .react-datepicker__current-month {
+  color: #e2e8f0 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  margin-bottom: 8px !important;
+}
+
+/* Navigation arrows */
+.zen-datepicker .react-datepicker__navigation {
+  top: 14px !important;
+}
+
+.zen-datepicker .react-datepicker__navigation-icon::before {
+  border-color: #64748b !important;
+  border-width: 2px 2px 0 0 !important;
+}
+
+.zen-datepicker .react-datepicker__navigation:hover .react-datepicker__navigation-icon::before {
+  border-color: #e2e8f0 !important;
+}
+
+/* Day names (Mon, Tue, etc.) */
+.zen-datepicker .react-datepicker__day-names {
+  margin-top: 8px !important;
+}
+
+.zen-datepicker .react-datepicker__day-name {
+  color: #64748b !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  font-weight: 500 !important;
+  width: 32px !important;
+  line-height: 32px !important;
+  margin: 2px !important;
+}
+
+/* Calendar days */
+.zen-datepicker .react-datepicker__day {
+  color: #cbd5e1 !important;
+  font-size: 13px !important;
+  width: 32px !important;
+  line-height: 32px !important;
+  margin: 2px !important;
+  border-radius: 8px !important;
+  transition: all 0.15s ease !important;
+}
+
+.zen-datepicker .react-datepicker__day:hover {
+  background: rgba(71, 85, 105, 0.5) !important;
+  color: #fff !important;
+}
+
+.zen-datepicker .react-datepicker__day--selected,
+.zen-datepicker .react-datepicker__day--keyboard-selected {
+  background: #475569 !important;
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+
+.zen-datepicker .react-datepicker__day--today {
+  background: rgba(71, 85, 105, 0.3) !important;
+  font-weight: 600 !important;
+}
+
+.zen-datepicker .react-datepicker__day--disabled {
+  color: #334155 !important;
+  cursor: not-allowed !important;
+}
+
+.zen-datepicker .react-datepicker__day--disabled:hover {
+  background: transparent !important;
+}
+
+.zen-datepicker .react-datepicker__day--outside-month {
+  color: #334155 !important;
+}
+
+/* Time picker column */
+.zen-datepicker .react-datepicker__time-container {
+  border-left: 1px solid rgba(51, 65, 85, 0.4) !important;
+  width: 90px !important;
+}
+
+.zen-datepicker .react-datepicker__time {
+  background: transparent !important;
+}
+
+.zen-datepicker .react-datepicker__time-box {
+  width: 90px !important;
+}
+
+.zen-datepicker .react-datepicker__header--time {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.4) !important;
+  padding: 12px 0 !important;
+}
+
+.zen-datepicker .react-datepicker-time__header {
+  color: #e2e8f0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.zen-datepicker .react-datepicker__time-list {
+  height: 200px !important;
+}
+
+.zen-datepicker .react-datepicker__time-list-item {
+  color: #cbd5e1 !important;
+  font-size: 13px !important;
+  padding: 8px 12px !important;
+  transition: all 0.15s ease !important;
+}
+
+.zen-datepicker .react-datepicker__time-list-item:hover {
+  background: rgba(71, 85, 105, 0.5) !important;
+  color: #fff !important;
+}
+
+.zen-datepicker .react-datepicker__time-list-item--selected {
+  background: #475569 !important;
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+
+.zen-datepicker .react-datepicker__time-list-item--disabled {
+  color: #334155 !important;
+}
+
+/* Triangle/arrow */
+.zen-datepicker .react-datepicker__triangle {
+  display: none !important;
+}
+
+/* Scrollbar styling for time list */
+.zen-datepicker .react-datepicker__time-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.zen-datepicker .react-datepicker__time-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.zen-datepicker .react-datepicker__time-list::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+.zen-datepicker .react-datepicker__time-list::-webkit-scrollbar-thumb:hover {
+  background: #475569;
 }
